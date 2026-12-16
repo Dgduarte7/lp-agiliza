@@ -3,70 +3,322 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agiliza</title>
+    <title>AgilizaRI · Regularização de Imóveis</title>
+    <meta name="description" content="AgilizaRI cuida da documentação e dos tributos do seu imóvel: escritura, registro, ITBI, averbação, usucapião e inventário, com o menor custo possível.">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-    <div class="what-we-do">
-        <div class="container">
-            <div class="what-we-do-top">
-                <h2>What We Do</h2>
-                <div class="what-we-do-line"></div>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing  elit. Sed mattis tortor in tempus volutpat.</p>
-            </div>
-            <div class="what-we-do-bottom">
-                <div class="single-what-we-do">
-                    <i class="fa-regular fa-user"></i>
-                    <h2>New User</h2>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing  elit. Sed mattis tortor..</p>
-                </div>
-                <div class="single-what-we-do">
-                    <i class="fa-regular fa-user"></i>
-                    <h2>New User</h2>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing  elit. Sed mattis tortor..</p>
-                </div>
-                <div class="single-what-we-do">
-                    <i class="fa-regular fa-user"></i>
-                    <h2>New User</h2>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing  elit. Sed mattis tortor..</p>
-                </div>
-                <div class="single-what-we-do">
-                    <i class="fa-regular fa-user"></i>
-                    <h2>New User</h2>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing  elit. Sed mattis tortor..</p>
-                </div>
-            </div>
-        </div>
-    </div>
 
-    <div class="about-us">
-        <div class="container">
-            <div class="about-us-left">
-                <h2>About Us</h2>
-                <div class="about-us-line"></div>
-                <p>A AgilizaRI - Regularização de Imóveis é uma empresa que já nasceu com o DNA de uma grande e completa consultoria de imóveis. </p>
-                <p>Mais do que cuidar de documentos e impostos, o trabalho que prestamos parte da premissa que nosso cliente precisa ter todas as obrigações fiscais (impostos) e legais (documentos) cumpridas, com o menor custo possível, deixando o árduo trabalho que é interpretar e cuidar dessas leis/obrigações por nossa conta.</p>
-                <button class="btn">Realizar Agendamento <i class="fa-solid fa-arrow-right-long"></i></i></button>
-            </div>
-            
-            <div class="about-us-right">
-                <img src="./images/about-us.png" alt="">
-            </div>
+    <!-- ============ NAV ============ -->
+    <header class="nav" id="nav">
+        <div class="container nav-inner">
+            <a href="#topo" class="logo" aria-label="AgilizaRI, início">
+                <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>Agiliza<b>RI</b></span>
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="#servicos">Serviços</a>
+                <a href="#processo">Como funciona</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#depoimentos">Clientes</a>
+                <a href="#duvidas">Dúvidas</a>
+            </nav>
+            <a href="#agendar" class="btn btn-sm">Agendar <i class="fa-solid fa-arrow-right-long"></i></a>
+            <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
         </div>
-    </div>
+    </header>
 
-    <div class="depositions">
-        <div class="container">
-            <div class="single-depositions">
-                <div class="depositions-img"></div>
-                <h2>Douglas Duarte</h2>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mattis tortor in tempus volutpat. Donec quis lacus non turpis interdum mattis. Fusce quis nibh sed felis lacinia aliquet at non sapien. Aenean ornare quam odio, eget lacinia elit maximus vitae.</p>
-                <button class="btn">Realizar Agendamento <i class="fa-solid fa-arrow-right-long"></i></button>
+    <main id="topo">
+
+        <!-- ============ HERO ============ -->
+        <section class="hero">
+            <canvas id="city" aria-hidden="true"></canvas>
+            <div class="hero-fade" aria-hidden="true"></div>
+
+            <div class="hud-tag" id="hudTag" aria-hidden="true">
+                <span class="hud-dot"></span>
+                <div>
+                    <small>LOTE 07 · QUADRA C</small>
+                    <strong>Matrícula atualizada</strong>
+                </div>
+            </div>
+
+            <div class="container hero-inner">
+                <p class="eyebrow"><span>01</span> Regularização de imóveis</p>
+                <h1>Seu imóvel no papel <em>exatamente</em> como ele é na vida real.</h1>
+                <p class="hero-sub">Escritura, registro, ITBI, averbação de obra. A gente interpreta a lei, conversa com cartório e prefeitura e entrega o imóvel regular, pelo menor custo possível.</p>
+                <div class="hero-actions">
+                    <a href="#agendar" class="btn">Realizar agendamento <i class="fa-solid fa-arrow-right-long"></i></a>
+                    <a href="#processo" class="btn btn-ghost">Ver como funciona</a>
+                </div>
+                <ul class="hero-meta">
+                    <li><i class="fa-regular fa-file-lines"></i> Documentos</li>
+                    <li><i class="fa-solid fa-scale-balanced"></i> Obrigações legais</li>
+                    <li><i class="fa-solid fa-receipt"></i> Impostos</li>
+                </ul>
+            </div>
+
+            <a href="#servicos" class="scroll-cue" aria-label="Rolar para serviços"><span></span></a>
+        </section>
+
+        <!-- ============ MARQUEE ============ -->
+        <div class="ticker" aria-hidden="true">
+            <div class="ticker-track">
+                <span>Matrícula</span><span>ITBI</span><span>Escritura</span><span>Averbação</span><span>Habite-se</span><span>CND</span><span>Usucapião</span><span>Inventário</span><span>Retificação de área</span><span>Alienação fiduciária</span>
+                <span>Matrícula</span><span>ITBI</span><span>Escritura</span><span>Averbação</span><span>Habite-se</span><span>CND</span><span>Usucapião</span><span>Inventário</span><span>Retificação de área</span><span>Alienação fiduciária</span>
             </div>
         </div>
-    </div>
+
+        <!-- ============ SERVIÇOS (antigo What We Do) ============ -->
+        <section class="section services" id="servicos">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow"><span>02</span> O que fazemos</p>
+                    <h2>Tudo o que fica entre você e um imóvel regular.</h2>
+                    <p>Cada imóvel tem uma pendência diferente. Por isso começamos pela análise da matrícula e só depois dizemos o caminho, o prazo e o custo.</p>
+                </div>
+
+                <div class="services-grid">
+                    <article class="card tilt reveal">
+                        <span class="card-num">/01</span>
+                        <div class="card-icon"><i class="fa-solid fa-file-signature"></i></div>
+                        <h3>Escritura e registro</h3>
+                        <p>Da minuta da escritura até o registro na matrícula, com acompanhamento das exigências do cartório.</p>
+                    </article>
+                    <article class="card tilt reveal">
+                        <span class="card-num">/02</span>
+                        <div class="card-icon"><i class="fa-solid fa-receipt"></i></div>
+                        <h3>ITBI e tributos</h3>
+                        <p>Emissão de guias, conferência da base de cálculo e certidões negativas antes de qualquer pagamento.</p>
+                    </article>
+                    <article class="card tilt reveal">
+                        <span class="card-num">/03</span>
+                        <div class="card-icon"><i class="fa-solid fa-trowel-bricks"></i></div>
+                        <h3>Averbação de construção</h3>
+                        <p>A casa existe, mas a matrícula ainda mostra terreno? Levamos a obra para o papel com habite-se e CND.</p>
+                    </article>
+                    <article class="card tilt reveal">
+                        <span class="card-num">/04</span>
+                        <div class="card-icon"><i class="fa-solid fa-house-circle-check"></i></div>
+                        <h3>Usucapião extrajudicial</h3>
+                        <p>Para quem tem a posse há anos e nunca teve o título. Montamos o processo direto no cartório.</p>
+                    </article>
+                    <article class="card tilt reveal">
+                        <span class="card-num">/05</span>
+                        <div class="card-icon"><i class="fa-solid fa-people-roof"></i></div>
+                        <h3>Inventário e partilha</h3>
+                        <p>Transferência dos imóveis da herança para os herdeiros, com o ITCMD calculado do jeito certo.</p>
+                    </article>
+                    <article class="card tilt reveal">
+                        <span class="card-num">/06</span>
+                        <div class="card-icon"><i class="fa-solid fa-magnifying-glass-location"></i></div>
+                        <h3>Análise antes da compra</h3>
+                        <p>Vai comprar? Levantamos certidões e pendências do imóvel e do vendedor antes de você assinar.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ PROCESSO ============ -->
+        <section class="section process" id="processo">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow"><span>03</span> Como funciona</p>
+                    <h2>Quatro etapas. Você só aparece em duas.</h2>
+                </div>
+
+                <ol class="steps reveal" id="steps">
+                    <li>
+                        <span class="step-n">01</span>
+                        <h3>Agendamento</h3>
+                        <p>Você conta a situação e envia o que tiver: matrícula, contrato, IPTU.</p>
+                        <span class="step-you">você</span>
+                    </li>
+                    <li>
+                        <span class="step-n">02</span>
+                        <h3>Diagnóstico</h3>
+                        <p>Analisamos a matrícula e dizemos o que falta, quanto custa e quanto tempo leva.</p>
+                    </li>
+                    <li>
+                        <span class="step-n">03</span>
+                        <h3>Execução</h3>
+                        <p>Guias, certidões, cartório, prefeitura. Cada exigência respondida por nós.</p>
+                    </li>
+                    <li>
+                        <span class="step-n">04</span>
+                        <h3>Matrícula regular</h3>
+                        <p>Você recebe a matrícula atualizada e o imóvel pronto para vender, financiar ou herdar.</p>
+                        <span class="step-you">você</span>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ============ SOBRE (antigo About Us) ============ -->
+        <section class="section about" id="sobre">
+            <div class="container about-inner">
+                <div class="about-text reveal">
+                    <p class="eyebrow"><span>04</span> Sobre nós</p>
+                    <h2>Nascemos consultoria, não despachante.</h2>
+                    <p>A AgilizaRI – Regularização de Imóveis é uma empresa que já nasceu com o DNA de uma grande e completa consultoria de imóveis.</p>
+                    <p>Mais do que cuidar de documentos e impostos, o trabalho que prestamos parte da premissa que nosso cliente precisa ter todas as obrigações fiscais (impostos) e legais (documentos) cumpridas, com o menor custo possível, deixando o árduo trabalho que é interpretar e cuidar dessas leis e obrigações por nossa conta.</p>
+                    <a href="#agendar" class="btn">Realizar agendamento <i class="fa-solid fa-arrow-right-long"></i></a>
+                </div>
+
+                <div class="about-visual reveal" id="aboutVisual">
+                    <div class="about-frame">
+                        <img src="./images/about-us.png" alt="Edifícios comerciais vistos de baixo">
+                        <div class="about-tint"></div>
+                        <div class="about-scan"></div>
+                    </div>
+                    <div class="about-chip chip-a"><i class="fa-solid fa-check"></i> Obrigações fiscais</div>
+                    <div class="about-chip chip-b"><i class="fa-solid fa-check"></i> Obrigações legais</div>
+                    <div class="about-corner" aria-hidden="true"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ DEPOIMENTOS ============ -->
+        <!-- ATENÇÃO: troque os textos e nomes abaixo por depoimentos reais de clientes antes de publicar. -->
+        <section class="section testimonials" id="depoimentos">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow"><span>05</span> Clientes</p>
+                    <h2>Quem já passou por aqui.</h2>
+                </div>
+
+                <div class="carousel reveal" id="carousel">
+                    <div class="carousel-ring" id="ring">
+                        <figure class="quote">
+                            <i class="fa-solid fa-quote-left"></i>
+                            <blockquote>Comprei o apartamento achando que a escritura bastava. A AgilizaRI explicou o que faltava, cuidou do ITBI e do registro, e eu só assinei.</blockquote>
+                            <figcaption><span class="avatar">DD</span><div><strong>Douglas Duarte</strong><small>Registro de compra e venda</small></div></figcaption>
+                        </figure>
+                        <figure class="quote">
+                            <i class="fa-solid fa-quote-left"></i>
+                            <blockquote>A casa dos meus pais estava construída há 20 anos e a matrícula ainda dizia terreno. Resolveram a averbação sem eu precisar ir à prefeitura nenhuma vez.</blockquote>
+                            <figcaption><span class="avatar">M.S.</span><div><strong>Mariana S.</strong><small>Averbação de construção</small></div></figcaption>
+                        </figure>
+                        <figure class="quote">
+                            <i class="fa-solid fa-quote-left"></i>
+                            <blockquote>Inventário com três herdeiros e dois imóveis. O que mais me ajudou foi saber o custo total logo no começo, sem surpresa no meio do caminho.</blockquote>
+                            <figcaption><span class="avatar">R.T.</span><div><strong>Ricardo T.</strong><small>Inventário e partilha</small></div></figcaption>
+                        </figure>
+                    </div>
+                </div>
+
+                <div class="carousel-nav">
+                    <button class="round-btn" id="prev" aria-label="Depoimento anterior"><i class="fa-solid fa-arrow-left-long"></i></button>
+                    <div class="dots" id="dots"></div>
+                    <button class="round-btn" id="next" aria-label="Próximo depoimento"><i class="fa-solid fa-arrow-right-long"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ FAQ ============ -->
+        <section class="section faq" id="duvidas">
+            <div class="container faq-inner">
+                <div class="section-head reveal">
+                    <p class="eyebrow"><span>06</span> Dúvidas</p>
+                    <h2>Perguntas que todo mundo faz.</h2>
+                    <p>Não achou a sua? Pergunte no agendamento. A primeira conversa serve exatamente para isso.</p>
+                </div>
+                <div class="faq-list reveal">
+                    <details>
+                        <summary>Escritura não é a mesma coisa que registro?</summary>
+                        <p>Não. A escritura formaliza o negócio no tabelionato, mas o imóvel só passa a ser seu quando ela é registrada na matrícula, no Cartório de Registro de Imóveis.</p>
+                    </details>
+                    <details>
+                        <summary>Quanto tempo leva para regularizar?</summary>
+                        <p>Depende do tipo de pendência, do cartório e da prefeitura. Depois do diagnóstico você recebe um prazo estimado para o seu caso.</p>
+                    </details>
+                    <details>
+                        <summary>Quais documentos preciso ter em mãos?</summary>
+                        <p>Comece com o que tiver: matrícula ou número dela, contrato de compra, carnê de IPTU e documentos pessoais. O que faltar, a gente levanta.</p>
+                    </details>
+                    <details>
+                        <summary>Vocês atendem imóvel financiado?</summary>
+                        <p>Sim. Cuidamos do registro do contrato de alienação fiduciária e das guias necessárias para a transferência.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ AGENDAMENTO ============ -->
+        <section class="section cta" id="agendar">
+            <div class="container">
+                <div class="cta-box reveal">
+                    <div class="cta-grid-bg" aria-hidden="true"></div>
+                    <div class="cta-text">
+                        <p class="eyebrow"><span>07</span> Agendamento</p>
+                        <h2>Conte o que está pendente.</h2>
+                        <p>Preencha e a conversa abre direto no nosso WhatsApp, já com os dados do seu imóvel.</p>
+                    </div>
+                    <form class="cta-form" id="leadForm" novalidate>
+                        <label>
+                            <span>Nome</span>
+                            <input type="text" name="nome" placeholder="Como podemos te chamar?" required>
+                        </label>
+                        <label>
+                            <span>Telefone</span>
+                            <input type="tel" name="telefone" placeholder="(00) 00000-0000" required>
+                        </label>
+                        <label>
+                            <span>O que você precisa?</span>
+                            <select name="servico">
+                                <option>Escritura e registro</option>
+                                <option>ITBI e tributos</option>
+                                <option>Averbação de construção</option>
+                                <option>Usucapião</option>
+                                <option>Inventário e partilha</option>
+                                <option>Análise antes da compra</option>
+                                <option>Ainda não sei</option>
+                            </select>
+                        </label>
+                        <label class="full">
+                            <span>Situação do imóvel <em>(opcional)</em></span>
+                            <textarea name="mensagem" rows="3" placeholder="Ex.: comprei há 2 anos e ainda não registrei"></textarea>
+                        </label>
+                        <button type="submit" class="btn full">Realizar agendamento <i class="fa-brands fa-whatsapp"></i></button>
+                        <p class="form-msg" id="formMsg" role="status"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div>
+                <a href="#topo" class="logo"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Agiliza<b>RI</b></span></a>
+                <p>Regularização de imóveis: documentos e impostos, do diagnóstico à matrícula.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#servicos">Serviços</a>
+                <a href="#processo">Como funciona</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#duvidas">Dúvidas</a>
+            </div>
+            <div class="footer-contact">
+                <!-- TROCAR: contatos reais -->
+                <a href="https://wa.me/5551999999999" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> (51) 99999-9999</a>
+                <a href="mailto:contato@agilizari.com.br"><i class="fa-regular fa-envelope"></i> contato@agilizari.com.br</a>
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> Instagram</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>© <span id="year"></span> AgilizaRI · Regularização de Imóveis</span>
+            <span class="mono">MAT. Nº 000.001 · STATUS: REGULAR</span>
+        </div>
+    </footer>
+
+    <script src="script.js?v=3"></script>
+    <script src="vendor/three.min.js"></script>
+    <script src="city.js?v=3"></script>
 </body>
 </html>
